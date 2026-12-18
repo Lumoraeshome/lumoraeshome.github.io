@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ficha de emergência</title>
+<style>
+  :root { --red:#c8102e; --red2:#fde8eb; --ink:#1d1d1f; --mut:#6b6b70; --line:#e6e6ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#f6f6f8; }
+  header { background:var(--red); color:#fff; padding:18px 20px 22px; }
+  header small { letter-spacing:.12em; font-size:11px; font-weight:700; opacity:.9; }
+  header h1 { margin:6px 0 0; font-size:26px; line-height:1.15; }
+  header .sub { margin-top:6px; font-size:14px; opacity:.95; }
+  main { max-width:520px; margin:0 auto; padding:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .lbl { font-size:12px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; }
+  .val { font-size:17px; white-space:pre-wrap; }
+  .row { display:flex; gap:12px; }
+  .row .card { flex:1; }
+  .blood { font-size:34px; font-weight:800; color:var(--red); }
+  .badge { display:inline-block; background:#1a8f4c; color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:20px; }
+  .alert { background:var(--red2); border-color:#f5c2ca; }
+  a.call { display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:#fff; background:var(--ink); border-radius:12px; padding:14px 16px; margin-top:8px; font-size:17px; font-weight:700; }
+  a.call span.n { font-weight:400; font-size:14px; opacity:.8; display:block; }
+  a.call.samu { background:var(--red); }
+  .foot { text-align:center; font-size:12px; color:var(--mut); margin:18px 0 30px; }
+  /* gerador */
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 4px; }
+  input, select, textarea { width:100%; font-size:16px; padding:10px 12px; border:1px solid #cfcfd5; border-radius:10px; font-family:inherit; }
+  textarea { min-height:60px; }
+  .hint { font-size:12px; color:var(--mut); margin-top:3px; }
+  button { font-size:16px; font-weight:700; padding:12px 16px; border-radius:10px; border:0; background:var(--red); color:#fff; width:100%; margin-top:10px; }
+  button.sec { background:var(--ink); }
+  #out { word-break:break-all; font-family:ui-monospace,Menlo,monospace; font-size:13px; background:#f1f1f4; padding:10px; border-radius:8px; }
+  .ok { color:#1a8f4c; font-weight:700; } .no { color:var(--red); font-weight:700; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+
+<!-- ================= FICHA (abre quando o link tem dados) ================= -->
+<div id="ficha" class="hide">
+  <header>
+    <small>FICHA DE EMERGÊNCIA</small>
+    <h1 id="f-nome"></h1>
+    <div class="sub" id="f-nasc"></div>
+  </header>
+  <main>
+    <div class="row" id="f-row-sangue">
+      <div class="card" id="c-sangue"><div class="lbl">Tipo sanguíneo</div><div class="blood" id="f-sangue"></div></div>
+      <div class="card" id="c-doador"><div class="lbl">Doação de órgãos</div><div id="f-doador"></div></div>
+    </div>
+    <div class="card alert" id="c-alergias"><div class="lbl">⚠️ Alergias</div><div class="val" id="f-alergias"></div></div>
+    <div class="card" id="c-condicoes"><div class="lbl">Condições de saúde</div><div class="val" id="f-condicoes"></div></div>
+    <div class="card" id="c-remedios"><div class="lbl">Medicamentos em uso</div><div class="val" id="f-remedios"></div></div>
+    <div class="card" id="c-convenio"><div class="lbl">Convênio</div><div class="val" id="f-convenio"></div></div>
+    <div class="card" id="c-obs"><div class="lbl">Observações</div><div class="val" id="f-obs"></div></div>
+    <div class="card" id="c-contatos"><div class="lbl">Contatos de emergência</div><div id="f-contatos"></div></div>
+    <a class="call samu" href="tel:192">Ligar para o SAMU<span class="n">192</span></a>
+    <div class="foot">Informações escritas pela própria pessoa. Esta ficha não substitui atendimento médico.<br>Chaveiro SOS · LuMoraes Home</div>
+  </main>
+</div>
+
+<!-- ================= GERADOR (abre quando o link não tem dados) ================= -->
+<div id="gerador" class="hide">
+  <header>
+    <small>LUMORAES HOME · USO INTERNO</small>
+    <h1>Gerar link da ficha</h1>
+    <div class="sub">Preencha, copie o link e grave na tag com o app NFC Tools (Escrever → URL).</div>
+  </header>
+  <main>
+    <div class="card">
+      <label>Nome *</label><input id="i-nome" maxlength="40">
+      <label>Nascimento</label><input id="i-nasc" placeholder="12/03/1986" maxlength="10">
+      <label>Tipo sanguíneo</label>
+      <select id="i-sangue"><option value=""></option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+      <label>Doador(a) de órgãos?</label>
+      <select id="i-doador"><option value=""></option><option value="S">Sim</option><option value="N">Não</option></select>
+      <label>Alergias</label><input id="i-alergias" placeholder="Penicilina, dipirona">
+      <label>Condições de saúde</label><input id="i-condicoes" placeholder="Hipertensão">
+      <label>Medicamentos em uso</label><input id="i-remedios" placeholder="Losartana 50mg 1x dia">
+      <label>Convênio</label><input id="i-convenio">
+      <label>Contato 1 (nome)</label><input id="i-c1" placeholder="Mãe">
+      <label>Contato 1 (telefone com DDD)</label><input id="i-t1" inputmode="tel" placeholder="11999998888">
+      <label>Contato 2 (nome)</label><input id="i-c2">
+      <label>Contato 2 (telefone com DDD)</label><input id="i-t2" inputmode="tel">
+      <label>Observações</label><textarea id="i-obs"></textarea>
+    </div>
+    <div class="card">
+      <div class="lbl">Link para gravar</div>
+      <div id="out">—</div>
+      <p id="fit"></p>
+      <button id="copy">Copiar link</button>
+      <button class="sec" id="test">Abrir e conferir a ficha</button>
+    </div>
+    <div class="foot">Os dados não ficam salvos em lugar nenhum: eles vão só dentro do link gravado na tag.</div>
+  </main>
+</div>
+
+<script>
+// Formato do link: ...#v1~nome~nasc~sangue~doador~alergias~condicoes~remedios~convenio~c1~t1~c2~t2~obs
+// Espaço vira "_" e o separador é "~" para o link ficar curto (cabe mais na tag).
+const KEYS = ["nome","nasc","sangue","doador","alergias","condicoes","remedios","convenio","c1","t1","c2","t2","obs"];
+const enc = s => encodeURIComponent(s.replace(/[~_]/g," ").trim()).replace(/%20/g,"_")
+  .replace(/%2F/g,"/").replace(/%2B/g,"+").replace(/%2C/g,",").replace(/%3A/g,":");
+const dec = s => decodeURIComponent(s.replace(/_/g,"%20"));
+const $ = id => document.getElementById(id);
+
+function base() { return location.origin + location.pathname; }
+
+// limites aproximados de link (após "https://") por tipo de tag
+const LIMITS = [["NTAG213",132],["NTAG215",490],["NTAG216",860]];
+
+function build() {
+  const vals = KEYS.map(k => enc($("i-"+k).value || ""));
+  while (vals.length && vals[vals.length-1] === "") vals.pop();
+  const url = base() + "#1~" + vals.join("~");
+  $("out").textContent = url;
+  const n = url.replace(/^https:\/\//,"").length;
+  const fits = LIMITS.filter(([,l]) => n <= l).map(([t]) => t);
+  $("fit").innerHTML = `${n} caracteres. ` + (fits.length
+    ? `<span class="ok">Cabe na ${fits.join(", ")}.</span>`
+    : `<span class="no">Grande demais para qualquer tag: encurte o texto.</span>`) +
+    (fits[0] !== "NTAG213" && fits.length ? ` <span class="no">Não cabe na NTAG213.</span>` : "");
+  return url;
+}
+
+function showFicha(parts) {
+  const d = {}; KEYS.forEach((k,i) => d[k] = parts[i] ? dec(parts[i]) : "");
+  $("ficha").classList.remove("hide");
+  document.title = "Ficha de emergência · " + d.nome;
+  $("f-nome").textContent = d.nome || "Ficha de emergência";
+  $("f-nasc").textContent = d.nasc ? "Nascimento: " + d.nasc : "";
+  const set = (id, v) => { if (v) $("f-"+id).textContent = v; else $("c-"+id).remove(); };
+  set("sangue", d.sangue);
+  if (d.doador === "S") $("f-doador").innerHTML = '<span class="badge">Doador(a)</span>';
+  else if (d.doador === "N") $("f-doador").textContent = "Não doador(a)";
+  else $("c-doador").remove();
+  if (!d.sangue && !d.doador) $("f-row-sangue").remove();
+  ["alergias","condicoes","remedios","convenio","obs"].forEach(k => set(k, d[k]));
+  const box = $("f-contatos"); let any = false;
+  [[d.c1,d.t1],[d.c2,d.t2]].forEach(([nome,tel]) => {
+    tel = (tel||"").replace(/[^\d+]/g,""); if (!tel) return; any = true;
+    const a = document.createElement("a"); a.className = "call"; a.href = "tel:" + tel;
+    a.textContent = "Ligar para " + (nome || "contato");
+    const s = document.createElement("span"); s.className = "n"; s.textContent = tel; a.appendChild(s);
+    box.appendChild(a);
+  });
+  if (!any) $("c-contatos").remove();
+}
+
+const h = location.hash.replace(/^#/,"");
+if (h.startsWith("1~")) showFicha(h.slice(2).split("~"));
+else {
+  $("gerador").classList.remove("hide");
+  KEYS.forEach(k => $("i-"+k).addEventListener("input", build)); build();
+  $("copy").onclick = async () => { const u = build(); try { await navigator.clipboard.writeText(u); $("copy").textContent = "Copiado!"; } catch(e) { prompt("Copie o link:", u); } setTimeout(()=>$("copy").textContent="Copiar link",1500); };
+  $("test").onclick = () => window.open(build(), "_blank");
+}
+</script>
+</body>
+</html>
